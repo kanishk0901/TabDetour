@@ -1,0 +1,4 @@
+node_modules/
+tabdetour-report/
+.DS_Store
+*.log

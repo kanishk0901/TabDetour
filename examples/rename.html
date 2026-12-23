@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Rename project · TabDetour fixture</title>
+<style>
+  * { box-sizing: border-box }
+  body { width: 688px; margin: 32px auto; font: 20px/1.4 system-ui; color: #20283b; background: #f7f8fb }
+  header, footer, .actions { display: flex; align-items: center; justify-content: space-between }
+  h1, h2 { font-size: 24px; margin: 0 }
+  button, input { font: inherit; padding: 10px 18px; border: 1px solid #8995aa; border-radius: 8px; background: white; color: inherit }
+  button:focus, input:focus { outline: 4px solid #3d39be; outline-offset: 3px }
+  section { position: absolute; top: 104px; left: 160px; width: 480px; padding: 24px; background: white; border: 1px solid #768090; border-radius: 16px }
+  input { display: block; width: 100%; margin: 16px 0 }
+  .actions { justify-content: flex-end; gap: 14px }
+  footer button { min-width: 204px }
+  footer { position: absolute; bottom: 32px; width: 688px; justify-content: flex-end }
+</style>
+<header><h1>Project settings</h1><button id="rename">Rename</button></header>
+<section role="dialog" aria-modal="true" aria-labelledby="heading" hidden>
+  <h2 id="heading">Rename project</h2>
+  <input aria-label="Project name" id="name" value="Orchard">
+  <div class="actions"><button id="cancel">Cancel</button><button id="save">Save</button></div>
+</section>
+<footer><button>Delete project</button></footer>
+<script>
+  const trigger = document.querySelector('#rename')
+  const modal = document.querySelector('section')
+  const first = document.querySelector('#name')
+  const last = document.querySelector('#save')
+  const closeDialog = () => { modal.hidden = true; trigger.focus() }
+  trigger.onclick = () => { modal.hidden = false; first.focus() }
+  document.querySelector('#cancel').onclick = last.onclick = closeDialog
+  document.addEventListener('keydown', event => {
+    if (modal.hidden) return
+    if (event.key === 'Escape') return closeDialog()
+    // Only the candidate omits focus wrapping. The delete button has no handler.
+    if (location.hash === '#broken' || event.key !== 'Tab') return
+    if (event.target === (event.shiftKey ? first : last)) {
+      event.preventDefault()
+      const next = event.shiftKey ? last : first
+      next.focus()
+    }
+  })
+</script>
+</html>

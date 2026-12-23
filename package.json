@@ -1,0 +1,25 @@
+{
+  "name": "tabdetour",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compare keyboard focus across two versions of a web page.",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "playwright",
+    "developer-tools",
+    "testing",
+    "keyboard-navigation",
+    "regression-testing"
+  ],
+  "license": "MIT",
+  "main": "src/index.cjs",
+  "bin": {"tabdetour": "./src/cli.cjs"},
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "demo": "node src/cli.cjs demo",
+    "compare": "node src/cli.cjs compare",
+    "test": "node --test"
+  },
+  "dependencies": {"playwright": "1.62.1"}
+}

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>TabDetour · Keyboard comparison</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #19283d; background: #f5f6f8; font: 16px/1.5 system-ui, sans-serif }
+main, header { width: min(1040px, 93%); margin: auto }
+header, nav, .brand, .cardhead, footer { display: flex; align-items: center }
+header, .cardhead, footer { justify-content: space-between; gap: 12px }
+header { height: 80px; border-bottom: 1px solid #d6dbe3 }
+.brand { gap: 10px; font-size: 21px; font-weight: 750; letter-spacing: -.8px }
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid #cad2de;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 14px;
+  min-height: 44px;
+}
+button:hover { background: #eef2ff; border-color: #4254bc }
+button:focus-visible, summary:focus-visible { outline: 3px solid #163ebe; outline-offset: 4px }
+.status, .scope, .label, footer {
+  font: 600 12px/1.5 ui-monospace, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.status {
+  display: inline-block;
+  color: #a23413;
+  background: #ffebdf;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+.status.match { background: #e0f0ee; color: #106255 }
+h1 {
+  font-size: clamp(27px, 4vw, 42px);
+  line-height: 1.16;
+  letter-spacing: -.04em;
+  margin: 12px 0;
+}
+p { color: #45556d; margin: 0; overflow-wrap: anywhere }
+.intro { margin: 28px 0 22px }
+.controls { margin-bottom: 20px; display: flex; align-items: center; gap: 12px }
+nav { gap: 8px; flex-wrap: wrap; flex: 1; padding: 5px 0 }
+nav button { padding: 9px 14px; font: 600 15px ui-monospace, monospace }
+nav button.changed { border-bottom: 3px solid #c84d24 }
+nav button[aria-pressed=true] { background: #1e2d45; color: white; border-color: #1e2d45 }
+nav button.changed[aria-pressed=true] { background: #a83511; border-color: #a83511 }
+#first {
+  color: #943416;
+  border: 0;
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+#first[hidden] { display: none }
+#first:hover { background: #ffebe0 }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
+article {
+  min-width: 0;
+  border: 1px solid #d1d9e2;
+  border-radius: 16px;
+  background: white;
+  overflow: hidden;
+  box-shadow: 0 5px 12px #13234006;
+  --ink: #394bbb;
+  --fill: #e5eaff;
+}
+article.diff { --ink: #b63b14; --fill: #ffebde }
+.cardhead { padding: 16px 20px; border-bottom: 1px solid #e0e4eb }
+h2 { margin: 0; font-size: 18px; letter-spacing: -.4px }
+.scope { color: var(--ink); font-size: 11px; letter-spacing: .04em; text-align: right }
+.map {
+  background-color: #f5f7fc;
+  background-image: radial-gradient(#d5dbe6 1px, transparent 1px);
+  background-size: 13px 13px;
+}
+.map svg { display: block; width: 100%; height: auto }
+.detail { padding: 14px 20px 18px; border-top: 1px solid #e0e4eb; overflow-wrap: anywhere }
+.label { color: #576478; font-size: 11px }
+.detail strong { display: block; color: var(--ink); font-size: 21px; letter-spacing: -.4px }
+footer {
+  margin: 18px 0 30px;
+  color: #536077;
+  text-transform: none;
+  letter-spacing: .01em;
+  font-weight: 400;
+}
+summary { cursor: pointer; font-weight: 600; margin: 8px 0 }
+details { padding: 14px 0; border-top: 1px solid #d6dbe3; margin-bottom: 32px }
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 14px;
+  font-size: 14px;
+  background: white;
+  border-radius: 8px;
+}
+
+@media (max-width: 680px) {
+  main, header { width: 92% }
+  header { height: 66px }
+  .brand { font-size: 18px }
+  header button { font-size: 13px; padding: 8px 10px }
+  .intro { margin: 20px 0 12px }
+  .intro p { font-size: 15px }
+  .controls { display: block; margin-bottom: 10px }
+  nav { gap: 5px }
+  nav button { font-size: 14px; padding: 8px 10px }
+  #first { padding: 6px 0; min-height: 34px }
+  .pair { grid-template-columns: 1fr; gap: 12px }
+  .cardhead, .detail { padding: 10px 14px }
+  .detail { display: flex; align-items: center; gap: 10px }
+  .detail strong { font-size: 17px }
+  .map svg { max-height: 172px }
+  footer { align-items: stretch; flex-direction: column; margin: 12px 0 }
+}
+</style>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+    <rect width="32" height="32" rx="8" fill="#3847ba"/><path d="M6 11h16m-5-5 5 5-5 5M7 11v9q0 3 4 3h10" stroke="white" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23" cy="23" r="3" fill="#ffad75"/>
+  </svg>TabDetour</div>
+  <button id="copy">Copy Markdown</button>
+</header>
+<main>
+  <noscript>Open this file in a browser with JavaScript enabled to explore the focus paths.</noscript>
+  <section class="intro" aria-live="polite" aria-atomic="true">
+    <span id="status" class="status"></span>
+    <h1 id="title"></h1><p id="explanation"></p>
+  </section>
+  <div class="controls">
+    <nav aria-label="Replay by keypress"></nav>
+    <button id="first">Jump to first change</button>
+  </div>
+  <div class="pair">
+    <article id="before"><div class="cardhead"><h2>Before</h2><span class="scope"></span></div>
+      <div class="map" aria-hidden="true"></div><div class="detail"><span class="label"></span><strong></strong></div>
+    </article>
+    <article id="after"><div class="cardhead"><h2>After</h2><span class="scope"></span></div>
+      <div class="map" aria-hidden="true"></div><div class="detail"><span class="label"></span><strong></strong></div>
+    </article>
+  </div>
+  <footer><span>Select any key above to inspect its result.</span><span>Control positions are approximate.</span></footer>
+  <details><summary>Text report</summary><pre></pre></details>
+</main>
+<script type="application/json" id="trace">/*TRACE_DATA*/</script>
+<script>
+const { steps, first, markdown } = JSON.parse(document.querySelector('#trace').textContent)
+const find = selector => document.querySelector(selector)
+const scope = { page: 'On page', none: 'No control focused', inside: 'Inside dialog', outside: 'Outside dialog' }
+
+function diagram(state) {
+  const [width, height] = state.viewport
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg')
+  svg.setAttribute('viewBox', [0, 0, width, height].join(' '))
+  function draw(tag, attrs, text) {
+    const el = document.createElementNS(svg.namespaceURI, tag)
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k,v)
+    if (text) el.textContent = text
+    svg.append(el)
+  }
+  function rect([x, y, w, h], fill, stroke, border, r) {
+    draw('rect', { x, y, width: w, height: h, fill, stroke, 'stroke-width': border, rx: r })
+  }
+  function label(str, x, y, width, size, fill, weight) {
+    const len = Math.floor(width/(size * .62))
+    if (len < 2 || size < 10) return
+    draw('text', {x,y,fill,'font-weight':weight,'font-size':size,'text-anchor':'middle',
+      'dominant-baseline':'central'}, str.length > len ? str.slice(0,len-1) + '…' : str)
+  }
+  function control(c) {
+    const [x, y, w, h] = c.box
+    if (c.active) rect([x-6,y-6,w+12,h+12], 'white', 'var(--ink)', 4, 14)
+    rect(c.box,c.active ? 'var(--fill)' : 'white',c.active ? 'var(--ink)' : '#adbbd1',2,8)
+    label(c.label,x+w/2,y+h/2,w-6,Math.min(21,h*.6),
+      c.active ? 'var(--ink)' : '#3b4c69',c.active ? 700 : 500)
+  }
+  state.controls.filter(c => !c.inModal && !c.active).forEach(control)
+  if (state.modal) {
+    const [x, y, w] = state.modal.box
+    rect(state.modal.box,'#ffffff','#9caec9',2,18)
+    label(state.modal.label,x+w/2,y+35,w-30,23,'#243650',700)
+  }
+  state.controls.filter(c => c.inModal && !c.active).forEach(control)
+  state.controls.filter(c => c.active).forEach(control)
+  return svg
+}
+
+function show(i) {
+  const { before, after, changed, key } = steps[i]
+  const count = 'Step ' + i + ' / ' + (steps.length-1)
+  const escaped = after.scope === 'outside' && before.scope === 'inside'
+  find('#status').textContent = count + ' · ' + (i === first ? 'First change' : changed ? 'Changed' : 'Match')
+  find('#status').classList.toggle('match', !changed)
+  let title = first < 0 ? 'The focus paths match' : 'Focus matches at this step'
+  if (changed) title = escaped ? 'Focus left the dialog' : 'Focus changed'
+  find('#title').textContent = title
+  const when = i ? 'After ' + key : 'At the start'
+  let explanation
+  if (before.label !== after.label) {
+    explanation = 'focus went to “' + before.label + '” before and “' + after.label + '” after.'
+  } else if (changed) {
+    explanation = 'the labels match but the target or its dialog scope changed.'
+  } else if (after.scope === 'none') {
+    explanation = 'neither page had a focused control.'
+  } else {
+    explanation = 'both versions focused “' + after.label + '”.'
+  }
+  find('#explanation').textContent = when + ', ' + explanation
+  for (const [id, state] of [['before', before], ['after', after]]) {
+    const panel = find('#' + id)
+    panel.classList.toggle('diff',id === 'after' && changed)
+    panel.querySelector('.map').replaceChildren(diagram(state))
+    panel.querySelector('.scope').textContent = scope[state.scope]
+    panel.querySelector('strong').textContent = state.label
+    panel.querySelector('.label').textContent = state.role
+  }
+  document.querySelectorAll('nav button').forEach((button, n) => {
+    button.setAttribute('aria-pressed', String(i === n))
+  })
+  find('#first').hidden = first < 0 || i === first
+}
+
+steps.forEach((s, i) => {
+  const button = document.createElement('button')
+  button.textContent = s.key
+  button.setAttribute('aria-label', 'Step ' + i + ' · ' + s.key + (s.changed ? ' · changed' : ''))
+  if (s.changed) button.className = 'changed'
+  button.onclick = () => show(i)
+  find('nav').append(button)
+})
+
+find('#first').onclick = () => {
+  // The jump button disappears when the first change is selected.
+  const target = find('nav').children[first]
+  target.focus()
+  show(first)
+}
+find('pre').textContent = markdown
+find('#copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(markdown)
+    find('#copy').textContent = 'Copied!'
+  } catch {
+    find('details').open = true
+    const range = document.createRange()
+    range.selectNodeContents(find('pre'))
+    window.getSelection().removeAllRanges()
+    window.getSelection().addRange(range)
+    find('pre').scrollIntoView({block:'center'})
+    find('#copy').textContent = 'Copy failed. Text selected.'
+  }
+  setTimeout(()=>{find('#copy').textContent='Copy Markdown'}, 2200)
+}
+show(first < 0 ? steps.length - 1 : first)
+</script>
+</html>
