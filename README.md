@@ -6,9 +6,12 @@ TabDetour replays the same keys on two versions of a web page and shows where
 keyboard focus first differs. The report lets you step through both paths side
 by side.
 
+**Platform** — The CLI requires Node.js 20 or later and Playwright Chromium.
+Reports open in a browser.
+
 ## Install
 
-Use Node.js 20 or later. From the repository root, run
+From the repository root, run
 
 ```sh
 npm ci
@@ -57,3 +60,7 @@ Run `npm test` to run the browser and command-line tests.
 - Diagrams show up to 80 controls in the viewport. Nested dialogs and delayed
   focus changes can give misleading results.
 - Matching paths can share the same bug. Check the intended keyboard behavior manually.
+
+## License
+
+TabDetour is available under the [MIT License](LICENSE).
